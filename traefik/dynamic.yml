@@ -1,0 +1,13 @@
+http:
+  routers:
+    app:
+      rule: "Host(`projet-web.local`) || Host(`127.0.0.1`) || Host(`localhost`)"
+      entryPoints:
+        - web
+      service: app-apache
+
+  services:
+    app-apache:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8080"
